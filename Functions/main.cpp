@@ -1,47 +1,228 @@
+#include <cstdlib>
 #include <iostream>
-int Get_Summing(int Num1,int Num2)
-{
-    int Sum=0;
-    Sum= Num1 + Num2;
-    return(Sum);
+
+
+void Age_Check(int Age);
+int Get_max(int Num1, int Num2);
+int Lucky_Number(void);
+void Print_Message(void);
+double Calculator_Function(double Num1 , double Num2 , char Operator1);
+void Get_Age_pass_by_Value (int Age);
+void Get_Age_pass_by_Pointer(int *Age);
+void Get_Age_pass_by_Referance (int& Age);
+
+int main() {
+  /*
+  //Age_Check(22);
+  //Age_Check(15);
+
+  int age = 0;
+  char flag;;
+
+  do
+  {
+      std::cout<<"<Enter Your Age: ";
+      std::cin>>age;
+
+      Age_Check(age);
+      std::cout<<"Enter 1 to Exit:";
+      std::cin>>flag;
+      system("cls");
+  } while (flag != '1');
+  */
+
+  /*
+  int Number1 = 0;
+  int Number2 = 0;
+  int Max_Number;
+  char flag = 0 ;
+
+  do
+  {
+      std::cout<<"Enter Number1: ";
+      std::cin>>Number1;
+
+      std::cout<<"Enter Number2: ";
+      std::cin>>Number2;
+
+      Max_Number = Get_max(Number1,Number2);
+      std::cout<<"Max Number: "<<Max_Number<<std::endl;
+
+      std::cout<<"Enter '1' to Exit: ";
+      std::cin>>flag;
+
+      system("cls");
+
+  } while (flag != '1');
+  */
+
+  /*
+  int Result = Lucky_Number();
+
+  if (Result)
+  {
+    std::cout << "Congratulation, Lucky number!." << std::endl;
+  } 
+  else 
+  {
+    std::cout << "Sorry, Normal Number!." << std::endl;
+  }
+
+  */
+
+  //Print_Message();
+
+  /*
+  double Num1 = 0;
+  double Num2 = 0;
+  double Result = 0;
+  char Operator_ = 0;
+  char flag =0 ;
+
+  do
+  {
+    std::cout<<"Enter Number1: ";
+    std::cin>>Num1;
+
+    std::cout<<"Enter Number2: ";
+    std::cin>>Num2;
+
+    std::fflush(stdin);
+    std::cout<<"Enter Operator: ";
+    std::cin>>Operator_;
+
+    Result = Calculator_Function(Num1, Num2, Operator_);
+    std::cout<<Num1<<" "<<Operator_<<" "<<Num2<<" = "<<Result<<std::endl;
+
+    std::cout<<"Enter 1 to Exit: ";
+    std::cin>>flag;
+    
+    system("cls");
+
+  }while(flag != '1');
+  */
+ /*
+  int Age= 22;
+
+  std::cout<<"Age Before Calling: "<<Age<<std::endl;
+  Get_Age_pass_by_Value(Age);
+  std::cout<<"Age After Calling: "<<Age<<std::endl;
+
+  */
+
+  /*
+  int Age= 22;
+
+  std::cout<<"Age Before Calling: "<<Age<<std::endl;
+  Get_Age_pass_by_Pointer(&Age);
+  std::cout<<"Age After Calling: "<<Age<<std::endl;
+  
+  */
+
+  /*
+  int Age= 22;
+
+  std::cout<<"Age Before Calling: "<<Age<<std::endl;
+  Get_Age_pass_by_Referance(Age);
+  std::cout<<"Age After Calling: "<<Age<<std::endl;
+
+  */
+ 
+  return (0);
 }
 
-float Multiply_Func(float num1,float num2)
+void Get_Age_pass_by_Referance (int& Age)
 {
-    float Result=0;
-    Result = (num1 * num2);
+  Age++;
+  std::cout<<"Hello, You are '"<<Age<<"' Years old!."<<std::endl;
+}
+
+void Get_Age_pass_by_Pointer(int *Age)
+{
+  (*Age)++;
+  std::cout<<"Hello, You are '"<<*Age<<"' Years old!."<<std::endl;
+}
+
+void Get_Age_pass_by_Value (int Age)
+{
+  ++Age;
+  std::cout<<"Hello, You are '"<<Age<<"' Years old!."<<std::endl;
+}
+
+double Calculator_Function(double Num1 , double Num2 , char Operator1)
+{
+    double Result = 0;
+
+    switch(Operator1)
+    {
+        case '+':
+        Result = (Num1 + Num2);
+        break;
+
+        case '-':
+        Result = (Num1 - Num2);
+        break;
+
+        case '*':
+        Result = (Num1 * Num2);
+        break;
+
+        case '/':
+        Result = (Num1 / Num2);
+        break;
+
+        case '%':
+        Result = ((int)Num1 % (int)Num2);
+        break;
+
+        default:
+        Result = 0;
+        break;
+    }
 
     return(Result);
 }
-int main()
+void Print_Message(void)
 {
-   /*int Number1 = 10;
-   int Number2 = 20;
-   int Sum = 30;
+    for(int i=0 ; i< 10 ; i++)
+    {
+        std::cout<<"Hello Dear, Welcome to Our Course!."<<std::endl;
+    }
+}
 
-   std::cout<<"First Number = "<<Number1<<std::endl;
-   std::cout<<"Second Number = "<<Number2<<std::endl;
-   std::cout<<"Summing = "<<Sum<<std::endl;
+int Lucky_Number(void) 
+{
+  int Number = 0;
+  int Result = 0;
+  std::cout << "Enter Number: ";
+  std::cin >> Number;
+  if (Number % 3 == 0) {
+    Result = 1;
+  } else {
+    Result = 0;
+  }
 
-   int Result = Get_Summing(Number1,Number2);
-   std::cout<<"Summing = "<<Result<<std::endl;
+  return (Result);
+}
 
-   Result = Get_Summing(30,20);
-   std::cout<<"Summing = "<<Result<<std::endl;
+void Age_Check(int Age)
+{
+  if (Age > 18) {
+    std::cout << Age << ": Valid Age, Welcome!." << std::endl;
+  } else {
+    std::cout << Age << ": inValid Age, try again!." << std::endl;
+  }
+}
 
-   std::cout<<"Summing = "<<Get_Summing(42,7)<<std::endl;*/
+int Get_max(int Num1, int Num2) 
+{
+  int Max = 0;
 
-   
-   /*
-   float Number_One {3};
-   float Number_Two {7};
-   float Result = 0;
+  if (Num1 >= Num2) {
+    Max = Num1;
+  } else {
+    Max = Num2;
+  }
 
-   Result = Multiply_Func(Number_One,Number_Two);
-   std::cout<<"The Result of "<<Number_One<<" * "<<Number_Two<< " = "<<Result<<std::endl;
-   */
-
-   
-
-    return(0);
+  return (Max);
 }

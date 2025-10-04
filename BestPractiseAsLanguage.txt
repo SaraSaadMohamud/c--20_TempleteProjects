@@ -1,0 +1,176 @@
+/****************************************************** Headers ********************************************************/
+
+1: The #define Guard
+
+#ifndef FOO_BAR_BAZ_H_
+#define FOO_BAR_BAZ_H_
+
+... // header file contents
+
+#endif  // FOO_BAR_BAZ_H_
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+* Include What You Use
+the order of include 
+Related header
+C system headers
+C++ standard library headers
+other libraries' headers
+your project's headers
+
+EX:
+#include "foo/server/fooserver.h"
+
+#include <sys/types.h>
+#include <unistd.h>
+
+#include <string>
+#include <vector>
+
+#include "base/basictypes.h"
+#include "foo/server/bar.h"
+#include "third_party/absl/flags/flag.h"
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+* Forward Declarations: Avoid using forward declarations where possible. Instead, include the headers you need. 
+* Defining Functions in Header Files
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// local variables
+int i;
+i = f();      // Bad -- initialization separate from declaration.
+
+int i = f();  // Good -- declaration has initialization.
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+int jobs = NumJobs();
+// More code...
+f(jobs);      // Bad -- declaration separate from use.
+
+int jobs = NumJobs();
+f(jobs);      // Good -- declaration immediately (or closely) followed by use.
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+std::vector<int> v;
+v.push_back(1);  // Prefer initializing using brace initialization.
+v.push_back(2);
+
+std::vector<int> v = {1, 2};  // Good -- v starts initialized.
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// Inefficient implementation:
+for (int i = 0; i < 1000000; ++i) {
+  Foo f;  // My ctor and dtor get called 1000000 times each.
+  f.DoSomething(i);
+}
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+It may be more efficient to declare such a variable used in a loop outside that loop:
+Foo f;  // My ctor and dtor get called once each.
+for (int i = 0; i < 1000000; ++i) {
+  f.DoSomething(i);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+* Constant Names
+are named with a leading "k" followed by mixed case. Underscores can be used as separators in the rare cases where capitalization cannot be used for separation. 
+start with k, each word start with captial , seperate words by underscore.
+
+Ex:
+const int kDaysInAWeek = 7;
+const int kAndroid8_0_0 = 24;  // Android 8.0.0
+
+
+All such variables with static storage duration
+const absl::string_view kPrefix = "prefix";
+const absl::string_view prefix = "prefix";
+
+// Bad - different invocations of ComputeFoo give kCombined different values.
+const std::string kCombined = absl::StrCat(kPrefix, suffix);
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+* Type name 
+
+Type names start with a capital letter and have a capital letter for each new word, with no underscores: MyExcitingClass, MyExcitingEnum.
+class UrlTable { ...
+class UrlTableTester { ...
+struct UrlTableProperties { ...
+
+The names of all types — classes, structs, type aliases, enums, and type template parameters — have the same naming convention.
+// typedefs
+typedef hash_map<UrlTableProperties *, std::string> PropertiesMap;
+
+// using aliases
+using PropertiesMap = hash_map<UrlTableProperties *, std::string>;
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+* Variable_ name 
+The names of variables (including function parameters) and data members are snake_case (all lowercase, with underscores between words).
+
+Ex:
+std::string table_name;  // OK - snake_case.
+std::string tableName;   // Bad - mixed case.
+
+
+Data members of classes (but not structs) additionally have trailing underscores. For instance: a_local_variable, a_struct_data_member, a_class_data_member_.
+Ex:
+class TableInfo
+{
+ public:
+  ...
+  static const int kTableVersion = 3;  // OK - constant naming.
+  ...
+
+ private:
+  std::string table_name_;             // OK - underscore at end.
+  static Pool<TableInfo>* pool_;       // OK.
+};
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+Struct Data Members
+Data members of structs, both static and non-static, are named like ordinary nonmember variables. They do not have the trailing underscores that data members in classes have.
+Ex:
+struct UrlTableProperties 
+{
+  std::string name;
+  int num_entries;
+  static Pool<UrlTableProperties>* pool;
+};
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+* Function name
+Ordinarily, functions follow PascalCase: start with a capital letter and have a capital letter for each new word.
+The same naming rule applies to class- and namespace-scope constants that are exposed as part of an API and that are intended to look like functions
+
+Ex:
+AddTableEntry()
+DeleteUrl()
+OpenFileOrDie()
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+Enumerator Names
+Enumerators (for both scoped and unscoped enums) should be named like constants, not like macros. That is, use kEnumName not ENUM_NAME.
+
+enum class UrlTableError 
+{
+  kOk = 0,
+  kOutOfMemory,
+  kMalformedInput,
+};
+// bad practise 
+enum class AlternateUrlTableError 
+{
+  OK = 0,
+  OUT_OF_MEMORY = 1,
+  MALFORMED_INPUT = 2,
+};
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+* Macro Names
+#define MYPROJECT_ROUND(x) ...
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+* Comment Style
+Use either the // or /* */ syntax, as long as you are consistent.
+
+While either syntax is acceptable, // is much more common. Be consistent with how you comment and what style you use where.
+
+Function Argument Comments
+there tou should use function multi line  comment  /**/
+CalculateProduct(values, options, /*completion_callback=*/nullptr);

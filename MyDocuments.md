@@ -944,3 +944,1725 @@ for(int i=0 ; i<size ;i++)
 {
     std::cout<< *(Array+i)<<std::endl;
 }
+
+/********************************************************************************************************************************************************/
+///////////////////////////////////////////////////////////////////////// Referances ////////////////////////////////////////////////////////////////////
+
+is an alias variable that can use to refrance the original variable, and use this alias in the same way that you use the original variable
+
+* Definition the Referance in C++
+1:
+int main_variable = 10;
+int & Referance_Variable = main_variable;
+
+2: 
+double main_var {13.5};
+double & referance_var {main_var};
+
+* The Address of the Main Varible = the Address of the Referance Variable.
+
+* if you change at the Referance variable's value, the change will be also being at the Main Variable's value.
+
+* if you change at the main variable's value, the change will be also being at the Referance Variable's value.
+
+
+Feature	                Pointer (*)	                                Reference (&)
+​Definition	             Variable holding a memory address	         Alias (another name) for a variable
+​Declaration	         int* ptr;	int& ref = x;                    (must initialize)
+​Initialization	         Optional at declaration	                  Required at declaration
+​Reassignment	         Can point to different objects	              Cannot be changed to refer to another
+​Nullability	         Can be nullptr	                              Cannot be null
+​Arithmetic	             Supported (e.g., ptr++)	                  Not supported
+​Indirection Levels	     Pointers to pointers possible	              No references to references
+​Syntax Simplicity	     Requires *, & to dereference/get addr	      Acts like normal variable
+​Use in Functions	     Flexible, can pass nullptr	Cleaner, safer    no need for addresses
+
+
+✅ When to Use What?
+
+    ​Use References when:
+        You want a clean, alias-like way to access or modify a variable (especially in function parameters).
+        You don't need to rebind or reassign.
+        You want to avoid pointer syntax complexity.
+
+    ​Use Pointers when:
+        You need to work with ​dynamic memory allocation (new/delete).
+        You need to ​reassign what you're pointing to.
+        You need ​optional parameters (use nullptr).
+        You need ​pointer arithmetic (e.g., arrays, low-level manipulation).
+
+we can act the referances as a const pointers.
+
+
+/* const modifer with Referances
+you can use const with referances to avoid refrance variable of chage in the main variable 
+the main variable just has the responsopiltiy for change, vo referance or pointer can change if you use connst with them .
+
+
+/****************************************************************************************************************/
+//////////////////////////////////////////// character Mainabulation /////////////////////////////////////////////
+
+#include <cstring>
+1:check if the character is alphanumerical
+alphanumerical : alphapitics from [a:z], numbers from[0:9]
+std::isalnum(data)...
+if the value is alphanumeric you will get value different of zero.
+if the value isn't alphanumeric you will get value = 0.
+
+
+2:check if the character is alphabitic
+alphabitic:characters from[a:z].
+std::isalpha(data)...
+if the value is alphabitic you will get value different of zero.
+if the value isn't alphabitic you will get value = 0.
+
+
+3:chaeck if the character is black character or not.
+blank: space
+std::isblank(data)...
+if the value is blank you will get value different of zero.
+if the value isn't blank you will get value = 0.
+
+
+4: check if the character is uppercase
+std::isupper(data)...
+if the value is upper you will get value different of zero.
+if the value isn't upper you will get value = 0.
+
+
+4: check if the character is lowercase
+std::islower(data)...
+if the value is lower you will get value different of zero.
+if the value isn't lower you will get value = 0.
+
+
+4: check if the character is digit
+std::isdigit(data)...
+if the value is digit you will get value different of zero.
+if the value isn't digit you will get value = 0.
+
+
+4: Turn the character to the  uppercase
+std::toupper(data)...
+if the value is upper you will get value different of zero.
+if the value isn't upper you will get value = 0.
+
+
+4:Turn the character to the  lowercase
+std::tolower(data)...
+if the value is lower you will get value different of zero.
+if the value isn't lower you will get value = 0.
+
+/************************************************************************************************************/
+
+////////////////////////////////////////////// String Manipulation //////////////////////////////////////////
+
+1: Get the Length of Sring..
+* sizeof: get the Whole Length and add null Termination to.
+* strlen: get the Whole Length without Null Termination.
+
+2: Compare two Strings Together..
+* strcmp(string1,string2)...
+return [1] : if the String1 is Greater than String2.
+return [-1]: if the String2 is greater than String1.
+return [0] : if the String1 egual to String2.
+
+3: Compare Special number of Characters in the String
+* strncmp(string1,string2, length)...
+return [1] : if the String1 is Greater than String2.
+return [-1]: if the String2 is greater than String1.
+return [0] : if the String1 egual to String2.
+
+4:find first occure for special acharacter in a string.
+* strchar(string,char);
+If the character is found → returns a pointer to the first occurrence of c in str.
+If the character is not found → returns NULL.
+you should make another pointer to sav the result at, to avoid change in the main string.
+
+
+5: find the last occure of a special character in a string.
+* strrchar(string,char);
+If found → returns a pointer to the last occurrence of c in str.
+If not found → returns NULL.
+
+6: if you want to concatnation a string to aonther string from the end
+* std::strcat(mainString, addingString);
+join adding string to the main string.
+
+7: if you want to copy a string
+* std::strcpy(destinationString, SourceString);
+Source String will copy to Destination String.
+
+8:if you want to copy spacific number of characters only, noy the whole String.
+* std::strncpy(destinationString, SourceString, num);
+Source String will copy to Destination String.
+
+
+/*****************************************************************************************************************/
+
+//////////////////////////////////////////////////////////// Functions ///////////////////////////////////////////
+A piece of code that can use muliple times to do different things
+
+* you can represent function as a machine, which can take an input do some operation on it, and give you the output.
+
+* return_Type Function_Name(data_Type Input1_Name,data_Type Input1_Name,.....);
+
+* Function Segnature : Function_Name + Function_Parameter.
+
+* User Functions Type
+
+1: no input - no output
+called static function
+void function_name(void)
+{
+    //Operation
+}
+
+2: no input - return an output
+return_Type Function_Name(void)
+{
+    //operation
+
+    return(return_Value);
+}
+
+3: has an input - no output
+void Function_Name (Function_ipnuts or Function_Arguments, or Function_Paraeter)
+{
+    //Operation
+}
+
+4: has an input - with return output
+return_type Function_Name (Function_ipnuts or Function_Arguments, or Function_Paraeter)
+{
+    //Operation
+
+    return(return_Value);
+}
+
+
+* calling Function : is by it's name
+  function_Name();
+
+* Function Argument store at the Stack in s tack fram, and this fram deleted,with it's variables after the function    calling finished.
+* so i mean the variables  inside the functions or take them as an input all of these have a local scope can't use outside the function.
+
+
+Functions
+* Function Decleration or Function Prototype
+Ex : void Print_Message(void);
+
+* Function Defintion
+code will excexuted by function 
+Ex : void Print_Message(void)
+    {
+        for(int i = 0 ; i<10 ; i++)
+        {
+            std::cout<<"Hello Dear, Welcome to our Website!."<<std::endl;
+        }
+    }
+
+* Function Call 
+when you want to execute the function , you will call it by it name.
+Ex: Print_Message();
+
+* Note:
+the function take a spaces at memory when you call it.
+
+* you should but the prototype of the function before call it , to be identifier for the compiler, and doesn't give you a compiler error.
+
+* in the function protoype you have an option to put the name of arguments or not, but in the function definition , you must put because you will need to use them during the function operation.
+
+* it is invalid to have Multiple Definition to The Same Error, it will give you an compiler error
+
+* you can have multiple decleration for the same function
+
+*Compiler Proccess
+: file.cpp, file.hpp
+2: Preprocessor:  work on any thing include '#': make a text replacement, replace the conntent in the position yuo call in.
+
+3:compiler: convert code frim C++ to Binary, the compiler copmpile each file Seperately.
+
+4:linker: Link all project files together to have one file , give you executable file that you can run in different platforms.
+
+
+*Inlcuding files
+<File>: if it is a built in file.
+"sile": if it user file.
+
+Header file include.
+1: files include.
+2: Function Prototypes.
+3: Variables Declaration.
+4: Macro Function.
+5: Macros.
+6: USer Data Types.
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/***************************************** pass by Value & Pass by referance ************************************/
+
+🔹 Pass by Value
+
+    ​What happens: A ​copy of the argument is passed to the function.
+    ​Original affected? ❌ No — changes inside the function don’t affect the original variable.
+    ​Syntax: Normal parameter passing (no special symbol).
+    Example: void func(int x)
+    ​Use when: You don’t need to modify the original, or for small/simple data types.
+    ​Performance: Slightly slower for large data due to copying.
+
+🔹 Pass by Reference
+
+    ​What happens: A ​reference (alias) to the original variable is passed (no copy).
+    ​Original affected? ✅ Yes — changes inside the function affect the original.
+    ​Syntax: Use & in the function parameter.
+    Example: void func(int &x)
+    ​Use when: You need to modify the original variable or avoid copying large data.
+    ​Performance: Faster for large objects (no copying).
+
+✅ Quick            Comparison             Table
+Feature	             Pass by Value	        Pass by Reference
+Copies data?	     ✅ Yes	              ❌ No
+Modifies original?	 ❌ No	              ✅ Yes
+Syntax	             void f(int x)	        void f(int &x)
+Performance	Slower   (copies data)	        Faster (no copies)
+Common use cases	 Read-only operations	Modify original, efficiency
+
+
+* Using the input Parameters as a output of the Function
+1: By Referance
+2: By Pointer
+
+* you can get the output of the function from return by using return keyword, but there are some validation...
+1: The function Must have one return type.
+2: the output that can you return by the return keyword is just one output.
+3: the defult way to get the output of the function.
+
+/**************************************************************************************************************/
+
+////////////////////////////////////////////////// Function OverLoad //////////////////////////////////////////
+when you have Multiply Function with the Same Name, But Has Different parameter, and return Type..
+
+* has a benefit if you wan't the function two work with diferernt Data Type
+
+int Max (int Num1, int Num2);
+double Max(double Num1, double Num2);
+std::string  Max (std::string String1.std::string String2);
+
+* the compiler will choose the more fit function, that suitable to 
+
+* we can change the [order, Number, Type] of Parameter in the Overloading Functions.
+
+* Capture List: has a benefiit when you want to use somthing outside the Lambda Function inside it., given an access for the things that is outside the lambda function, to use inside it.
+
+* if you want to capture all data out of the lambda function to can use inside, without listing them inside[]..
+1: capture all by value:[=]
+2: capture all by referance:[&]
+
+
+Feature	                ​Lambda Function	                        ​       Normal (def) Function
+​Definition	Anonymous    (no name), defined using lambda keyword	        Named, defined using def keyword
+​Syntax	                 lambda arguments: expression	                    def function_name(arguments):
+                                                                           # block of code
+                                                                           return value (optional)
+
+​Length	                 Single expression only (short and simple)	        Can contain multiple statements and logic
+​Return Statement	     Implicitly returns the result of the expression	Requires an explicit return statement                                                                  (or returns None)
+​Naming                	 No name (can be assigned to a variable)	        Has a name (e.g., def add():)
+
+​Use Case	             Ideal for short, throwaway functions               Used for more complex, reusable logic
+                        (e.g., inside map(), filter(), sorted())
+
+
+/****************************************************************************************************************************************************************/
+/////////////////////////////////////////////////////////////////////// Function Templete ///////////////////////////////////////////////////////////////////////
+
+* to get ablue print of the Function, to avoid code reptition foe a function
+
+templete <typename T> T maximum(T a, T b); //Function Prototype, Maximum is the Function Name
+
+templete <typename T> T maximum(T a, T b) // Function Definiton.
+{
+    //code
+}
+
+* FunctionTemplete is not a real c++ code , it just a blue print that the compiler usage to built the code based on arguments.
+
+* you Select the data type of Arguemetnts when you caal
+i ==> int
+d ==> double
+
+* generate the Tenplate only if you call the functuin un your system
+
+* Benefit of Templete Function , to avoid alot of Code with each data type
+
+* make sure that the operation that you will do by templete function is Supported with the Data Type you Give to it.
+
+* if you pass different type to the Templete Function in the Same Call it will give you an a compiler error, the Templete Function is used for the same data type.
+
+* Real Function Defenation and Decleration, are create when you call the Function.
+
+* if you try to send a pointer to the Templete function, the Operation of the Function will work on the Addresses not the Value that located in this Address, so it will give you a logical error
+
+* you can tale the Dereferance, bit it is really bad and not correct, because it depends on the logic of function.
+
+* what if you want to pass different arguments to the Template Function..
+you can use Explice casting to force the compiler to accept the different types and make an explicte casting to them to be single type.
+
+<date type os explicte casting> function_Name(Arg1, Arg2);
+
+* you can pass the Argument to the Template Function by Referance, if you want to Save the Update in the main Arguments.
+template <typename T> const T&(const T& a, const T& b);
+
+* Address of Function Prototype are different of the Function Arguments that pass during call
+
+* There ara a Templete Spacilization if you want to pass const char pointer to Template Function to woark on the value not the Address....
+
+template <> const char * Function_Name<const char *>(const char * Var1_name, const char *var2_name)
+{
+
+}
+
+/////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/****************************************************** concepts ***************************************************/
+
+* Consepts is amechanism that we have in C++20 to have constrains of function Templets.
+ to specify the 
+Type of Comcepts in C++
+1: Built in Concepts: concepts that come with C++.
+* integeral: force parameter to be an integer.
+*  floating_point : Specifiy the type to be float.
+* unsigned_integral : Specify the Type to be unsigned int
+* signed_integrl : Specify the Type to be signed int.
+* same_as : Specify the Type to be same as another type.
+* derived_from : Specify the type to be derived from another type.
+* common_Referance_with : Specify the two types share the common referance type.
+* common_with : Specify the Two types are the common type.
+
+Syntax1:
+template <typename T>
+requires std:: consepts_Keyword <T>
+T Function_name(T var1, T var2,....)
+{
+
+}
+* if the Type of Argument is suitable with the Concept... it will pass...
+* but if the type is different it will give you  acompiler Error...
+
+Syntax2"
+template <std:: concept_keyword T>
+T Function_name(T var1, T var2,....)
+{
+
+}
+
+Syntax3:
+auto Function_Name (std:;concept_keyword var1, std:;concept_keyword var1)
+{
+
+}
+
+Syntax4:
+template <typename T> 
+T Function_Name (T var1, T var2,.....) requires std::concept_keyword <T>
+{
+
+}
+2: Customer Concepts 
+you create the conncepts that you wan 
+
+Suntax:
+template <typename T>
+concepts  MyIntegral = std::is_integral_v<T>
+
+and use th e[My Integral] in your code instedof another built in concepts
+and the 4 syntax to use consepts is the same here also.
+
+* if you want to valid all type that make the synatx correct and give an a compiler error if the Syntax will be false
+template <typename T>
+concepts MyIntegral = requires(T var1 , T var2)
+{
+    code // that you will check for it with the types, if tha type pass this code code will run else it will give you an acompiler error.
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////
+ how can combin concepts using Logical Operator
+ if you want function template to accept combination of data type
+ tou can do that by using or , and operator && , ||
+
+ /**********************************************************************************************************************************************/
+ ////////////////////////////////////////////////////////////////// Smart Pointers //////////////////////////////////////////////////////////////
+ Smart Pointers is a containers of the Raw Pointers
+
+ typs of Samrt Pointers in c++:
+ 1: Uniq Pointer
+ 2: Shared Pointer
+ 3: Weak Pointer
+
+ * First You want to inclide library to use the Smart Pointer
+ #include <memory>
+
+ * Unique Pointer 
+ ==> Syntax
+ uniqu_ptr <data_type> Pointer_name = make_uniqu<data_type>(value will located in this address)
+ name ==> Address
+ *name ==> value
+
+ * you can't share Uniqu Pointers...
+ if you will try to assign unique pointer to another unique pointer it will give you a compiler error.
+
+ * to avoid the error you can make the second pointer is the owner of the addresss located at ponter 1, and pointer1 become null pointer.
+ ptr2 = move(ptr1); // ptr2 is owner of ptr1
+////////////////////////////////////////////////////////////////////////////////////////////////
+
+ * Shared Pointer
+ pointer which can shared the row pointer with multiply owners
+* syntax
+shared_ptr <data_type> pointer_name = makw_shared <data_type> (value);
+
+* if you want to know the number of owners of the shared pointer 
+  std::cout<<pointer_name.use_count()<<std::endl;
+
+* Each owner has been destroyed at the end of it is scope
+
+//////////////////////////////////////////////////////////////////////////////////////////////
+
+* Week Pointers
+it never has owners like shared pointer 
+if you try to allocat pointer to the same memory location, it will end the life of the main pointer and get the loction to the new pointer
+
+* syntax 
+weak_ptr <data_type> pointer_name
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+/******************************************************** classes *****************************************************/
+classes is amechanism that use in C++ to create your own Types, and start use then as a built in types
+* Syntax:
+class  class_name{
+// you have two parts in the class 
+//first part is the number of variable that need to define the class
+    public:
+        data_type var1 ;
+        data_type var2 ;
+// Second Part: the functions, or the behavior that doing by the class
+    public:
+    data_type Function_Name()
+    {
+        //code
+    }
+
+
+};
+
+* How to Use the Class ?
+as any data type in C++
+class_name Variable_name;
+
+* to access the class?
+you should use the dereferance Operator [*].
+
+* if you don't use the Public Keyword... the class parameter will be private, wich mean you will not be able to use outside the class definition.
+
+* it is a bad design to anable the variable of class to be access out side it, because it can be chabged.
+* so class variables should be private
+
+class  class_name{
+// you have two parts in the class 
+//first part is the number of variable that need to define the class
+    perivate:
+        data_type var1 ;
+        data_type var2 ;
+// Second Part: the functions, or the behavior that doing by the class
+    public:
+    data_type Function_Name()
+    {
+        //code
+    }
+
+
+};
+
+* the Variable you create from the class is called  an object.
+
+* Ex:
+class PCilender
+{
+    public:
+    double Volumn()
+    {
+        return(PI * Reduis * Reduis * Higth);
+    }
+    public:
+    double Reduis {1};
+    double Higth {1};
+};
+
+PCilender pclyndir;
+pclyndir.Reduis = 2;
+pclyndir.Higth = 2;
+std::cout<<pclyndir.Volumn()<<std::endl;
+
+
+////////////////////////////////////////////////////////// constractures //////////////////////////////////////////////////////////////
+Special type of Classes, that is called when instance class is created.
+
+* why it is special?
+1: no return type
+2: has the same name with the class.
+3: has no prameter, or can has list of empty parameters.
+
+* usually use to intialize the number variables in class.
+class Cylinder
+{
+    
+    private:
+    double Reduis {1};
+    double Higth {1};
+
+    Cylinder()
+    {
+        Reduis = 2.0;
+        High = 2.0;
+    }
+
+    cylinder(double par1, double par2)
+    {
+        Reduis = par1;
+        Reduis = par2;
+    }
+
+    public:
+    double Volumn()
+    {
+        return(PI * Reduis * Reduis * Higth);
+    }
+
+};
+
+* by defult the compiler create it constraction when you define a class if you don't create any constructure, but this construction is empty
+class Cilender
+{
+    cilender()
+    {
+
+    }
+    
+    public:
+    double Volumn()
+    {
+        return(PI * Reduis * Reduis * Higth);
+    }
+    private:
+    double Reduis {1};
+    double Higth {1};
+};
+
+* if you want the compiler to create a default constructure whether you create or not.
+should use [default] keyword
+
+lass cylinder
+{
+    public:
+    double Volume()
+    {
+        return(PI * Reduis * Reduis * Higth);
+    }
+    
+    cylinder() = default;
+
+    cylinder(double par1, double par2)
+    {
+        Reduis = par1;
+        Higth = par2;
+    }
+
+    private:
+    double Reduis{};
+    double Higth {};
+};
+
+////////////////////////////////////////////////// Setters & Getters ///////////////////////////////////////////////////
+use to read or modify member variables of a class
+it ishas abenefit when the class number variable are private
+Getter: to Read the member variable
+Setter: to update the member variable
+
+* but the logic say to make the function to do that you should be in the Public Array.
+
+Ex:
+class Cylinder
+{
+    public:
+    double Volumn()
+    {
+        return(PI * Reduis * Reduis * Higth);
+    }
+    Cylinder(double par1, double par2)
+    {
+        Reduis = par1;
+        Higth = par2;
+    }
+    double Gett_Redias_value(){
+        return(Reduis);
+    }
+    double Get_Higth_value(){
+        return(Higth);
+    }
+    void Set_Reduis_Value(double Value)
+    {
+        Reduis = Value;
+    }
+    void Set_Higth_Value(double value)
+    {
+        Higth = value;
+    }
+    private:
+    double Reduis {1};
+    double Higth {1};
+};
+
+* you can seperate the function inside the class to definition and decleration and just put the decleration inside the class, and the definiton out side the class, or in onother file.
+
+
+/************************************** daynamic class ****************************************/
+if you want to create a class in the daynamic memory it is easy ..
+just make a pointer of this class
+
+* to access the pointer of class you can use arrow operator[>] or derefrance operator with dot operator
+(*ptr). = ptr>
+
+
+* Ex:
+class Cylinder {
+    public:
+    double Volume()
+    {
+        return(PI * reduis * reduis * higth);
+    }
+    void Setter(double red, double high)
+    {
+        reduis = red;
+        higth = high;
+    }
+    double Getter_Reduis()
+    {
+        return(reduis);
+    }
+    double Getter_Higth()
+    {
+        return(higth);
+    }
+    private:
+    double reduis{1};
+    double higth{1};
+
+};
+
+Cylinder * ptr = new Cylinder();
+    std::cout<<ptr->Volume()<<std::endl;
+
+    ptr ->Setter(2,2);
+    std::cout<<ptr->Volume()<<std::endl;
+
+
+* or you can create noramal pointer to store the object that you create from the class
+EX:
+class Cylinder {
+    public:
+    double Volume()
+    {
+        return(PI * reduis * reduis * higth);
+    }
+    void Setter(double red, double high)
+    {
+        reduis = red;
+        higth = high;
+    }
+    double Getter_Reduis()
+    {
+        return(reduis);
+    }
+    double Getter_Higth()
+    {
+        return(higth);
+    }
+    private:
+    double reduis{1};
+    double higth{1};
+
+};
+
+Cylinder Clyinder1;
+    Cylinder *ptr = &Clyinder1;
+
+    std::cout<<Clyinder1.Volume()<<std::endl;
+    std::cout<<ptr->Volume()<<std::endl;
+    std::cout<<(*ptr).Volume()<<std::endl;
+
+    Clyinder1.Setter(2,2);
+    std::cout<<Clyinder1.Volume()<<std::endl;
+    std::cout<<ptr->Volume()<<std::endl;
+    std::cout<<(*ptr).Volume()<<std::endl;
+
+    ptr->Setter(3,3);
+    std::cout<<Clyinder1.Volume()<<std::endl;
+    std::cout<<ptr->Volume()<<std::endl;
+    std::cout<<(*ptr).Volume()<<std::endl;
+
+    (*ptr).Setter(4,4);
+    std::cout<<Clyinder1.Volume()<<std::endl;
+    std::cout<<ptr->Volume()<<std::endl;
+    std::cout<<(*ptr).Volume()<<std::endl;
+
+///////////////////////////////////////////////////// Destructors ////////////////////////////////////////////////
+use to destroy the number of obkect in the class when you need
+
+* called when your objects going to dies.
+when you should use destructor?
+1: when you have local variable out of scope
+2: Daynamic object store in the heap after  ending the benefit of .
+
+Ex:
+class Dog
+{
+    public:
+    Dog();
+    Dog(std::string name, std::string breed , int age);
+    ~Dog();
+
+    private:
+    std::string Name;
+    std::string Breed;
+    int *Age {nullptr};
+};
+
+Dog :: Dog(std::string name, std::string breed , int age)
+{
+    Name = name;
+    Breed = breed;
+    Age = new int();
+    *Age = age;
+    std::cout<<"My Dog name is: "<<Name<<std::endl;
+    std::cout<<"My Dog breed is: "<<Breed<<std::endl;
+    std::cout<<"My Dog Age is: "<<*Age<<std::endl;
+}
+
+Dog::~Dog()
+{
+    delete Age;
+}
+
+* the object that creat first distory last.
+
+EX:
+    Dog Dog1("Doggy1","Shephred",1);
+    Dog Dog2("Doggy2","Shephred",2);
+    Dog Dog3("Doggy3","Shephred",3);
+    Dog Dog4("Doggy4","Shephred",4);
+Output:
+    Dog constractors called for: Doggy1
+    Dog constractors called for: Doggy2
+    Dog constractors called for: Doggy3
+    Dog constractors called for: Doggy4
+    Dog destractors called for: Doggy4
+    Dog destractors called for: Doggy3
+    Dog destractors called for: Doggy2
+    Dog destractors called for: Doggy1
+//////////////////////////////////////////////////// this pointer /////////////////////////////////////////////////
+pointer created in C++, which include the Address of Current Object, to give you a methode to execute it.
+* you can do that by usong the referance, but it is only the option to you.
+
+* usage of this pointer is inside the class
+
+ex:
+class Dog
+{
+    public:
+    Dog();
+    Dog(std::string name, std::string breed , int age);
+    void Setter_name(std::string name)
+    {
+        this ->Name = name;
+    }
+
+    void Setter_breed(std::string breed)
+    {
+        this ->Breed = breed;
+    }
+
+    void Setter_age(int age)
+    {
+       *(this ->Age) = age;
+    }
+
+    std::string Getter_Name()
+    {
+        return(this->Name);
+    }
+
+    std::string Getter_Breed()
+     {
+        return(this->Breed);
+     }
+
+    int Getter_Age()
+     {
+        return *(this->Age);
+     }
+
+    ~Dog();
+
+    private:
+    std::string Name;
+    std::string Breed;
+    int *Age {nullptr};
+};
+
+Dog :: Dog(std::string name, std::string breed , int age)
+{
+    Name = name;
+    Breed = breed;
+    Age = new int();
+    *Age = age;
+    std::cout<<"Dog constractors called for: "<<Name<<std::endl;
+}
+
+Dog::~Dog()
+{
+    delete Age;
+     std::cout<<"Dog destractors called for: "<<Name<<std::endl;
+}
+
+Dog dog1("Boby","Shephred",3);
+    std::cout<<dog1.Getter_Name()<<std::endl;
+    std::cout<<dog1.Getter_Breed()<<std::endl;
+    std::cout<<dog1.Getter_Age()<<std::endl;
+
+    dog1.Setter_name("Catty");
+    dog1.Setter_breed("fish");
+    dog1.Setter_age(3);
+
+    std::cout<<dog1.Getter_Name()<<std::endl;
+    std::cout<<dog1.Getter_Breed()<<std::endl;
+    std::cout<<dog1.Getter_Age()<<std::endl;
+
+    std::cout<<"Done!\n";
+
+////////////////////////////////////////////////// Structures ////////////////////////////////////////////////////
+classes : members are going to be private by defult
+struct: members are going to be public by defualt.
+
+you can make a public an dprivate section in the Strusture by use the private and public keyword also .
+
+Ex:
+#include <iostream>
+
+struct Cat
+{
+    std::string name;
+    int age;
+    std::string food;
+};
+
+Cat  cat1;
+Cat *ptr = &cat1;
+
+int main()
+{
+    
+    cat1.name = "Catty";
+    cat1.age = 3;
+    cat1.food = "Fish";
+
+    std::cout<<cat1.name<<std::endl;
+    std::cout<<cat1.age<<std::endl;
+    std::cout<<cat1.food<<std::endl;
+
+    ptr ->name = "Tota";
+    ptr ->age = 2;
+    ptr ->food = "Meat";
+
+    std::cout<<ptr->name<<std::endl;
+    std::cout<<ptr->age<<std::endl;
+    std::cout<<ptr->food<<std::endl;
+
+    return(0);
+}
+
+* Size of Class or Struct is bigger than or equal the Sumation of neumber varible inside it.
+Biger than : because it is depends on the Type of Memory that you have Aligned or unaligned.
+
+/************************************************************************************************************************************************************/
+
+any Object: has two parts [Data, Operation].
+Data/ atteribute : Information you want to save in the System.
+
+
+/////////////////////////////////////////////////////// inherients ////////////////////////////////////////////////////////////
+* Inheritance means creating new classes based on existing ones.
+* A class that inherits from another class can reuse the methods and fields of that class.
+
+inherients: the way to build new class in terms of the classes we have predefined
+
+* with public class: the drived class can access onlt the public part of mean class, but can't directly access the private Part.
+
+* also the frind class of the drived class, have an access to the private part of drived, but cant access the private of the mean.
+
+EX:
+#include <iostream>
+using namespace std;
+
+class Animal
+{
+  public:
+    void sound()
+    {
+        cout << "Animal makes a sound" << endl;
+    }
+};
+
+class Dog : public Animal
+{
+  public:
+    void sound()
+    {
+        cout << "Dog barks" << endl;
+    }
+};
+
+class Cat : public Animal
+{
+  public:
+    void sound()
+    {
+        cout << "Cat meows" << endl;
+    }
+};
+
+class Cow : public Animal
+{
+  public:
+    void sound()
+    {
+        cout << "Cow moos" << endl;
+    }
+};
+
+int main()
+{
+    Dog d;
+    d.sound();
+
+    Cat c;
+    c.sound();
+
+    Cow cow;
+    cow.sound();
+
+    return 0;
+}
+
+* Animal is the base class with a function sound().
+* Dog, Cat, and Cow are derived classes, each defining their own sound() method.
+* In main(), objects of Dog, Cat, and Cow are created separately.
+* When we call sound() on each object, the respective child class method runs (Dog barks, Cat meows, Cow moos).*
+
+* How Inheritance Works in C++?
+
+The colon (:) with an access specifier is used for inheritance in C++.
+
+* Types of Inheritance.
+1: Single inheritance / Simple Inheritance
+ a sub-class is derived from only one super class. It inherits the properties and behavior of a single-parent class.
+
+ Ex:
+ class Vehicle
+{
+    public:
+    void Vehicle_();
+};
+
+void Vehicle::Vehicle_()
+{
+    std::cout<<"Vehicle type!.\n";
+}
+
+class Car : public Vehicle
+{
+    public:
+    void Car_();
+};
+
+void Car:: Car_()
+{
+    std::cout<<"Vehicle is a Car!\n";
+}
+
+Car Car1;
+Car1.Car_();
+
+2: Multiple Inheritance
+one class can have more than one superclass and inherit features from all parent classes.
+
+EX:
+class LandVehicle
+{
+    public:
+    void LandVehicle_();
+};
+
+class WaterVehicle
+{
+    public:
+    void WaterVehicle_();
+};
+
+void LandVehicle::LandVehicle_()
+{
+    std::cout<<"This is a LandVehicle!\n";
+}
+void WaterVehicle::WaterVehicle_()
+{
+    std::cout<<"this is a WaterVehicle!\n";
+}
+
+class AmphibiousVehicle : public LandVehicle, public WaterVehicle
+{
+    public:
+    void AmphibiousVehicle_();
+};
+
+void AmphibiousVehicle::AmphibiousVehicle_()
+{
+    std::cout<<"This is a AmphibiousVehicle!\n";
+} 
+
+AmphibiousVehicle  AmphibiousVehicle1;
+
+AmphibiousVehicle1.AmphibiousVehicle_();
+AmphibiousVehicle1.LandVehicle_();
+AmphibiousVehicle1.WaterVehicle_();
+
+3. Multilevel Inheritance
+means a class is derived from another derived class, forming a chain of inheritance.
+
+
+
+Inheritance in C++
+Last Updated : 24 Sep, 2025
+
+Inheritance is a fundamental concept in OOP (Object Oriented Programming). It is the mechanism by which one class is allowed to inherit the features (fields and methods) of another class. Inheritance means creating new classes based on existing ones. A class that inherits from another class can reuse the methods and fields of that class.
+
+Example: In the following example, Animal is the base class and Dog, Cat and Cow are derived classes that extend the Animal class.
+inheritance-660x454
+
+#include <iostream>
+
+using namespace std;
+
+​
+
+class Animal
+
+{
+
+  public:
+
+    void sound()
+
+    {
+
+        cout << "Animal makes a sound" << endl;
+
+    }
+
+};
+
+​
+
+class Dog : public Animal
+
+{
+
+  public:
+
+    void sound()
+
+    {
+
+        cout << "Dog barks" << endl;
+
+    }
+
+};
+
+​
+
+class Cat : public Animal
+
+{
+
+  public:
+
+    void sound()
+
+    {
+
+        cout << "Cat meows" << endl;
+
+    }
+
+};
+
+​
+
+class Cow : public Animal
+
+{
+
+  public:
+
+    void sound()
+
+    {
+
+        cout << "Cow moos" << endl;
+
+    }
+
+};
+
+​
+
+int main()
+
+{
+
+    Dog d;
+
+    d.sound();
+
+​
+
+    Cat c;
+
+    c.sound();
+
+​
+
+    Cow cow;
+
+    cow.sound();
+
+​
+
+    return 0;
+
+}
+
+
+Output
+
+Dog barks
+Cat meows
+Cow moos
+
+Explanation:
+
+    Animal is the base class with a function sound().
+    Dog, Cat, and Cow are derived classes, each defining their own sound() method.
+    In main(), objects of Dog, Cat, and Cow are created separately.
+    When we call sound() on each object, the respective child class method runs (Dog barks, Cat meows, Cow moos).
+
+Syntax
+
+class ChildClass : public ParentClass
+
+{
+
+    // Additional fields and methods
+
+};
+
+How Inheritance Works in C++?
+
+The colon (:) with an access specifier is used for inheritance in C++. It allows the derived class (child class) to inherit the data members (fields) and member functions (methods) of the base class (parent class).
+When a class inherits another class, it gets all the accessible members of the parent class, and the child class can also redefine (override) or add new functionality to them.
+Types of Inheritance in C++
+inheritance
+
+Below are the different types of inheritance which are supported by C++.
+1. Single Inheritance
+
+In single inheritance, a sub-class is derived from only one super class. It inherits the properties and behavior of a single-parent class. Sometimes, it is also known as simple inheritance.
+singleinheritance
+
+#include <iostream>
+
+using namespace std;
+
+​
+
+class Vehicle {
+
+public:
+
+    Vehicle() {
+
+        cout << "This is a Vehicle" << endl;
+
+    }
+
+};
+
+​
+
+class Car : public Vehicle {
+
+public:
+
+    Car() {
+
+        cout << "This Vehicle is Car" << endl;
+
+    }
+
+};
+
+​
+
+int main() {
+
+   
+
+    Car obj;
+
+    return 0;
+
+}
+
+
+Output
+
+This is a Vehicle
+This Vehicle is Car
+
+2. Multiple Inheritance
+
+In Multiple inheritance, one class can have more than one superclass and inherit features from all parent classes.
+inheritence3
+
+#include <iostream>
+
+using namespace std;
+
+​
+
+class LandVehicle
+
+{
+
+  public:
+
+    void landInfo()
+
+    {
+
+        cout << "This is a LandVehicle" << endl;
+
+    }
+
+};
+
+​
+
+class WaterVehicle
+
+{
+
+  public:
+
+    void waterInfo()
+
+    {
+
+        cout << "This is a WaterVehicle" << endl;
+
+    }
+
+};
+
+​
+
+// Derived class inheriting from both base classes
+
+class AmphibiousVehicle : public LandVehicle, public WaterVehicle
+
+{
+
+  public:
+
+    AmphibiousVehicle()
+
+    {
+
+        cout << "This is an AmphibiousVehicle" << endl;
+
+    }
+
+};
+
+​
+
+int main()
+
+{
+
+    AmphibiousVehicle obj;
+
+​
+
+    obj.waterInfo();
+
+    obj.landInfo();
+
+​
+
+    return 0;
+
+}
+
+
+Output
+
+This is an AmphibiousVehicle
+This is a WaterVehicle
+This is a LandVehicle
+
+3. Multilevel Inheritance
+
+Multilevel inheritance in C++ means a class is derived from another derived class, forming a chain of inheritance.
+Multilevel-inheritence2
+
+#include <iostream>
+
+using namespace std;
+
+​
+
+class Vehicle
+
+{
+
+  public:
+
+    Vehicle()
+
+    {
+
+        cout << "This is a Vehicle" << endl;
+
+    }
+
+};
+
+​
+
+// Derived class from Vehicle
+
+class FourWheeler : public Vehicle
+
+{
+
+  public:
+
+    FourWheeler()
+
+    {
+
+        cout << "4 Wheeler Vehicles" << endl;
+
+    }
+
+};
+
+​
+
+// Derived class from FourWheeler
+
+class Car : public FourWheeler
+
+{
+
+  public:
+
+    Car()
+
+    {
+
+        cout << "This 4 Wheeler Vehicle is a Car" << endl;
+
+    }
+
+};
+
+​
+
+int main()
+
+{
+
+    Car obj;
+
+    return 0;
+
+}
+
+
+Output
+
+This is a Vehicle
+4 Wheeler Vehicles
+This 4 Wheeler Vehicle is a Car
+
+4. Hierarchical Inheritance:
+ more than one subclass is inherited from a single base class.
+ more than one derived class is created from a single base class.
+
+ Ex:
+ class Vehicle
+{
+    public:
+    void Vehicle_();
+};
+
+void Vehicle::Vehicle_()
+{
+    std::cout<<"This is a Vehicle!.\n";
+}
+
+
+class Car : public Vehicle
+{
+    public:
+    void Car_();
+};
+
+class Cycle : public Vehicle
+{
+    public:
+    void Cycle_();
+};
+
+void Car::Car_()
+{
+    std::cout<<"This is a Car!.\n";
+}
+
+void Cycle:: Cycle_()
+{
+    std::cout<<"this is a Cycle!.\n";
+}
+
+Car Car1;
+Cycle Cycle1;
+
+Car1.Vehicle_();
+Car1.Car_();
+
+Cycle1.Cycle_();
+Cycle1.Vehicle_();
+
+5. Hybrid Inheritance
+When two or more types of inheritance are combined in one program.
+
+Ex:
+class Vehicle
+{
+    public:
+    void Vehicle_();
+};
+
+class Far
+{
+    public:
+    void Far_();
+};
+
+void Vehicle::Vehicle_()
+{
+    std::cout<<"This is a Vehicle!.\n";
+}
+
+void Far::Far_()
+{
+    std::cout<<"Far of a Vehicle!.\n";
+}
+
+class Car : public Vehicle
+{
+    public:
+    void Car_();
+};
+
+class Bus : public Vehicle, public Far
+{
+    public:
+    void Bus_();
+};
+
+void Car::Car_()
+{
+    std::cout<<"This is a Car!.\n";
+}
+
+void Bus:: Bus_()
+{
+    std::cout<<"This is a Bus!.\n";
+}
+
+Car Car1;
+Bus Bus1;
+
+Car1.Vehicle_();
+Car1.Car_();
+
+Bus1.Vehicle_();
+Bus1.Far_();
+Bus1.Bus_();
+///////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+/******************************************************* Polymorphism  ******************************************************/
+
+A real-life example of polymorphism is a person who at the same time can have different characteristics. A man at the same time is a father, a husband, and an employee. So, the same person exhibits different behaviour in different situations. 
+
+In C++, polymorphism concept can be applied to functions and operators. A single function can work differently in different situations.
+
+* Types of Polymorphism
+1:Compile-time Polymorphism
+* known as early binding and static polymorphism
+* in compile-time polymorphism, the compiler determines how the function or operator will work depending on the context. This type of polymorphism is achieved by function overloading or operator overloading.
+
+1: Function Overload:
+Function overloading is a feature of object-oriented programming where two or more functions can have the same name but behave differently for different parameters.
+
+Functions can be overloaded either by changing the number of arguments or changing the type of arguments.
+EX: 
+
+class Test
+{
+    public:
+    void Add_Int(int a, int b);
+    void Add_Double(double a, double b);
+};
+
+void Test::Add_Int(int a, int b)
+{
+    std::cout<<a<<" + "<<b<< " = "<<(a + b)<<std::endl;
+}
+
+void Test::Add_Double(double a, double b)
+{
+    std::cout<<a<<" + "<<b<< " = "<<(a + b)<<std::endl;
+}
+
+Test Test1;
+Test1.Add_Int(10,20);
+Test1.Add_Double(15.5,19.2);
+
+2: Operator Over load 
+C++ has the ability to provide the operators with a special meaning for particular data type, this ability is known as operator overloading.
+
+EX:
+
+struct channel
+{
+    std::string Name;
+    int Sub_count;
+
+    channel(std::string name, int subcount)
+    {
+        Name = name;
+        Sub_count = subcount;
+    }
+};
+
+//Global Function
+std::ostream& operator<<(std::ostream& COUT, channel& Youtube)
+{
+    COUT<<Youtube.Name<<std::endl;
+    COUT<<Youtube.Sub_count<<std::endl;
+    return(COUT);
+}
+
+struct MyCollection
+{
+    std::list<channel>mychannels;
+    //member function
+    void operator+=(channel& ch)
+    {
+        this->mychannels.push_back(ch);
+    }
+};
+
+std::ostream& operator<<(std::ostream& COUT, MyCollection& chan)
+{
+    for(channel i:chan.mychannels)
+    {
+        COUT<< i<<std::endl;
+    }
+    
+    return(COUT);
+}
+
+channel ch1("EmbedMind",7);
+channel ch2 ("seconde channel",25000);
+
+MyCollection mycoll;
+
+mycoll += ch1;
+mycoll += ch2;
+std::cout<<mycoll;
+
+2:Runtime Polymorphism
+depends on the conceot of virtual machine
+
+EX:
+
+class Vecial
+{
+    public:
+    virtual void Vecial_() = 0;
+};
+
+
+
+class Cycle : public Vecial
+{
+    public:
+    void Vecial_()
+    {
+        std::cout<<"This is a Cycle!\n";
+    }
+   
+};
+
+class Car : public Vecial
+{
+    public:
+    
+   void Vecial_()
+    {
+        std::cout<<"This is a Car!\n";
+    }
+};
+
+Vecial *ptr = new Car();
+ptr->Vecial_();
+
+Vecial *ptr1 = new Cycle();
+ptr1->Vecial_();
+   
+Vecial *ptr2[2] = {ptr,ptr1};
+ptr2[0]->Vecial_();
+ptr2[1]->Vecial_();
